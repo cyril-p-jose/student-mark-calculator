@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Mark Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 320px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Mark Calculator</h2>
+
+    <input type="number" id="m1" placeholder="Subject 1"><br>
+    <input type="number" id="m2" placeholder="Subject 2"><br>
+    <input type="number" id="m3" placeholder="Subject 3"><br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let m1 = document.getElementById("m1").value;
+    let m2 = document.getElementById("m2").value;
+    let m3 = document.getElementById("m3").value;
+
+    // Validation
+    if (m1 === "" || m2 === "" || m3 === "") {
+        document.getElementById("result").innerHTML = "<span class='error'>Please enter all marks</span>";
+        return;
+    }
+
+    m1 = Number(m1);
+    m2 = Number(m2);
+    m3 = Number(m3);
+
+    if (m1 > 100 || m2 > 100 || m3 > 100) {
+        document.getElementById("result").innerHTML = "<span class='error'>Marks should be ≤ 100</span>";
+        return;
+    }
+
+    let total = m1 + m2 + m3;
+    let average = total / 3;
+
+    // Grade calculation
+    let grade;
+    if (average >= 90) grade = "A+";
+    else if (average >= 75) grade = "A";
+    else if (average >= 60) grade = "B";
+    else if (average >= 50) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+        "Total = " + total + "<br>" +
+        "Average = " + average.toFixed(1) + "<br>" +
+        "Grade = " + grade;
+}
+</script>
+
+</body>
+</html>
